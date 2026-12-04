@@ -1,0 +1,519 @@
+
+/* ==========================================================
+   estilos.css · Préstamo de material
+   Versión 1.3 · CAMBIO 1 · Catálogo de materiales
+   ========================================================== */
+
+/* SECCIÓN 1 · CONFIGURACIÓN GENERAL */
+
+* {
+   box-sizing: border-box;
+}
+
+body {
+   margin: 0;
+   font-family: Arial, sans-serif;
+   color: #222;
+   background: #f5f6f7;
+}
+
+/* SECCIÓN 2 · MENÚ */
+
+nav {
+   background: #1f3b2c;
+   color: #fff;
+   padding: 12px 16px;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 14px;
+   align-items: center;
+}
+
+nav a {
+   color: #fff;
+   text-decoration: none;
+}
+
+nav a:hover {
+   text-decoration: underline;
+}
+
+nav .usuario {
+   margin-left: auto;
+   font-size: 14px;
+}
+
+/* SECCIÓN 3 · CONTENIDO */
+
+main {
+   max-width: 960px;
+   margin: 0 auto;
+   padding: 16px;
+}
+
+h1 {
+   font-size: 26px;
+   color: #1f3b2c;
+}
+
+h2 {
+   font-size: 19px;
+   margin-top: 26px;
+}
+
+h3 {
+   font-size: 16px;
+}
+
+footer {
+   text-align: center;
+   color: #777;
+   font-size: 13px;
+   padding: 16px;
+}
+
+/* SECCIÓN 4 · TABLAS */
+
+.tabla {
+   width: 100%;
+   overflow-x: auto;
+}
+
+table {
+   width: 100%;
+   border-collapse: collapse;
+   background: #fff;
+}
+
+th,
+td {
+   border: 1px solid #ccc;
+   padding: 8px;
+   text-align: left;
+   vertical-align: top;
+}
+
+th {
+   background: #e3ece5;
+}
+
+/* SECCIÓN 5 · ESTADOS */
+
+.si {
+   color: #1f7a3a;
+   font-weight: bold;
+}
+
+.no {
+   color: #b3261e;
+   font-weight: bold;
+}
+
+td.prestado {
+   color: #a15c00;
+   font-weight: bold;
+}
+
+td.devuelto {
+   color: #1f7a3a;
+   font-weight: bold;
+}
+
+td.activo {
+   color: #1f7a3a;
+   font-weight: bold;
+}
+
+td.inactivo {
+   color: #b3261e;
+   font-weight: bold;
+}
+
+/* SECCIÓN 6 · FORMULARIOS */
+
+.formulario {
+   display: grid;
+   gap: 12px;
+   max-width: 420px;
+}
+
+.formulario label {
+   display: grid;
+   gap: 5px;
+}
+
+input,
+select,
+button {
+   font-family: Arial, sans-serif;
+   font-size: 16px;
+   padding: 8px;
+}
+
+input,
+select {
+   border: 1px solid #bbb;
+   border-radius: 4px;
+   background: #fff;
+   width: 100%;
+}
+
+button {
+   cursor: pointer;
+   border: 0;
+   border-radius: 4px;
+   background: #1f3b2c;
+   color: #fff;
+   padding: 9px 12px;
+}
+
+button:hover {
+   background: #315c43;
+}
+
+button.peligro {
+   background: #b3261e;
+}
+
+/* SECCIÓN 7 · AVISOS */
+
+.error {
+   background: #fdecea;
+   border: 1px solid #b3261e;
+   padding: 8px 12px;
+   border-radius: 4px;
+}
+
+.ok {
+   background: #e6f4ea;
+   border: 1px solid #1f7a3a;
+   padding: 8px 12px;
+   border-radius: 4px;
+}
+
+.nota {
+   color: #666;
+   font-size: 14px;
+}
+
+/* SECCIÓN 8 · BUSCADOR Y ACCIONES */
+
+.buscador {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-bottom: 8px;
+}
+
+.buscador input {
+   flex: 1;
+   min-width: 180px;
+}
+
+.acciones form {
+   display: inline;
+}
+
+/* SECCIÓN 9 · RESUMEN DEL INICIO */
+
+.resumen {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+   gap: 15px;
+   margin: 20px 0;
+}
+
+.tarjeta {
+   background: #fff;
+   border: 1px solid #d5ded7;
+   border-left: 5px solid #1f3b2c;
+   border-radius: 6px;
+   padding: 16px;
+}
+
+.tarjeta h3 {
+   margin-top: 0;
+   color: #555;
+}
+
+.numero {
+   font-size: 30px;
+   font-weight: bold;
+   color: #1f3b2c;
+   margin-bottom: 0;
+}
+
+/* SECCIÓN 10 · ACCESOS RÁPIDOS */
+
+.accesos {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin-top: 15px;
+}
+
+.accesos a {
+   display: inline-block;
+   background: #1f3b2c;
+   color: #fff;
+   text-decoration: none;
+   padding: 10px 14px;
+   border-radius: 4px;
+}
+
+.accesos a:hover {
+   background: #315c43;
+}
+
+/* SECCIÓN 11 · PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+   nav {
+       gap: 10px;
+   }
+
+   nav .usuario {
+       margin-left: 0;
+   }
+
+   main {
+       padding: 12px;
+   }
+
+   .buscador {
+       flex-direction: column;
+   }
+}
+
+/* ==========================================================
+   CAMBIO 2 · Gestión completa de alumnos
+   ========================================================== */
+
+   .seleccion-alumno {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+  }
+  
+  .seleccion-alumno input {
+      width: auto;
+  }
+  
+  .sugerencias {
+      display: grid;
+      gap: 5px;
+      max-width: 420px;
+  }
+  
+  .opcion-alumno {
+      width: 100%;
+      text-align: left;
+      background: #e3ece5;
+      color: #1f3b2c;
+      border: 1px solid #c7d5ca;
+  }
+  
+  .opcion-alumno:hover {
+      background: #d1e0d5;
+  }
+  
+  td.activo {
+      color: #1f7a3a;
+      font-weight: bold;
+  }
+  
+  td.inactivo {
+      color: #b3261e;
+      font-weight: bold;
+  }
+  
+  td form {
+      display: inline-block;
+      margin: 4px;
+  }
+  
+/* ==========================================================
+   CAMBIO 3 · Fecha límite y alertas
+   ========================================================== */
+
+/* Filas de préstamos vencidos */
+tr.fila-vencida {
+   background: #fdecea;
+}
+
+tr.fila-vencida td {
+   border-color: #e5b8b5;
+}
+
+/* Estado vencido */
+td.vencido {
+   color: #b3261e;
+   font-weight: bold;
+   background: #fdecea;
+}
+
+/* Estado devuelto y prestado */
+td.devuelto {
+   color: #1f7a3a;
+   font-weight: bold;
+}
+
+td.prestado {
+   color: #a15c00;
+   font-weight: bold;
+}
+
+/* Tarjeta de préstamos vencidos */
+.tarjeta-vencidos {
+   border-left-color: #b3261e;
+}
+
+.tarjeta-vencidos .numero {
+   color: #b3261e;
+}
+
+.tarjeta-vencidos a {
+   color: #b3261e;
+   font-size: 14px;
+   font-weight: bold;
+}
+
+/* Filtros de la lista */
+.filtros-prestamos {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin: 15px 0;
+}
+
+.filtros-prestamos a {
+   display: inline-block;
+   padding: 8px 12px;
+   border: 1px solid #1f3b2c;
+   border-radius: 4px;
+   color: #1f3b2c;
+   text-decoration: none;
+}
+
+.filtros-prestamos a:hover,
+.filtros-prestamos a.filtro-activo {
+   background: #1f3b2c;
+   color: #fff;
+}
+
+/* =====================================
+   CAMBIO 5 - ESTADÍSTICAS Y REPORTES
+   ===================================== */
+
+   .estadisticas-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin: 20px 0 35px;
+  }
+  
+  .estadistica-item {
+      width: 100%;
+  }
+  
+  .estadistica-texto {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+  }
+  
+  .barra-fondo {
+      width: 100%;
+      height: 14px;
+      background: #e3e9e5;
+      border-radius: 20px;
+      overflow: hidden;
+  }
+  
+  .barra-valor {
+      height: 100%;
+      background: #2f646f;
+      border-radius: 20px;
+      min-width: 2px;
+  }
+  
+  .estadistica-item:nth-child(even) .barra-valor {
+      background: #557b65;
+  }
+  
+  /* Tablas adaptables */
+  
+  .tabla {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+  }
+  
+  .tabla table {
+      min-width: 850px;
+      width: 100%;
+      border-collapse: collapse;
+  }
+  
+  .tabla th,
+  .tabla td {
+      padding: 10px;
+      text-align: left;
+  }
+  
+  /* Accesos del panel */
+  
+  .accesos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+  }
+  
+  .accesos a {
+      display: inline-block;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #2f646f;
+      color: white;
+      text-decoration: none;
+  }
+  
+  .accesos a:hover {
+      opacity: 0.85;
+  }
+  
+  /* Formularios de reportes */
+  
+  .formulario input,
+  .formulario select {
+      max-width: 100%;
+  }
+  
+  /* Diseño para pantallas pequeñas */
+  
+  @media (max-width: 650px) {
+  
+      .estadistica-texto {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 4px;
+      }
+  
+      .accesos {
+          flex-direction: column;
+      }
+  
+      .accesos a {
+          text-align: center;
+      }
+  
+  }
+  
